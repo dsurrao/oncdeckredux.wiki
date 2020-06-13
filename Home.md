@@ -1,6 +1,14 @@
 # Development notes
 At a high level, the app follows the redux pattern using the ngrx library. As of this writing, the app does not use a back-end service. All data is stored in the ngrx store and does not persist between browser sessions. To create and use a service, write your own effects that respond to CRUD actions.
 
+Suggestion: When creating a back-end service, consider storing data to a FHIR server, e.g., the **Azure API for FHIR**: https://docs.microsoft.com/en-us/azure/healthcare-apis/fhir-paas-portal-quickstart
+
+## Technologies used
+* Angular (https://angular.io/)
+* Data store: ngrx (https://ngrx.io/)
+* Async library: rxjs (https://rxjs.dev/)
+* UI: Angular Material (https://material.angular.io/)
+
 The shape of state is (approximately):
 * patients
 * appointments
@@ -9,9 +17,17 @@ The shape of state is (approximately):
 * pathology reports
 * \<other data types\>
 
-Each of the above bullet points corresponds to an entity collection. 
+Each of the above slices of state corresponds to an entity collection. 
 
-## Adding UI and state for a new data type, e.g., Appointments
+The patient entity contains the following member arrays that reference objects in the other collections:
+* appointmentIds
+* procedureIds
+* biopsyIds
+* surgicalPathologyIds
+
+Entities can also store references to each other, e.g., a procedure can reference a previously scheduled appointment using its member appointmentId; a surgical pathology report references its procedure (surgical pathology) using procedureId.
+
+## Dev tips to add UI and state for a new data type, e.g., Appointments
 
 ### Appointment UI
 Create container and presentation components for the UI: edit form and view.
@@ -29,4 +45,4 @@ The appointments slice of state includes a collection of appointment entities.
 
 There is a corresponding reducer that also includes selectors to get all appointments, appointment by id, and appointments given an input set of appointment ids. The latter selector is used to select all appointments for a patient by passing in as input the patients list of appointment ids.
 
-The upsert appointment action triggers the reducer to update state. This action also triggers the patient reducer to update the patient's list of appointment ids if necessary.
+The upsert appointment action triggers the reducer to update state. This action also triggers the patient reducer to update the patient's list of appointment ids if necessary. After the reducers have been invoked, an effect listens for the action and redirects navigation back to a view that displays the updated data.
