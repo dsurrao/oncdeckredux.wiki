@@ -1,13 +1,13 @@
 # Development notes
 At a high level, the app follows the redux pattern using the ngrx library. As of this writing, the app does not use a back-end service. All data is stored in the ngrx store and does not persist between browser sessions. To create and use a service, write your own effects that respond to CRUD actions.
 
-Suggestion: When creating a back-end service, consider storing data to a FHIR server, e.g., the **Azure API for FHIR**: https://docs.microsoft.com/en-us/azure/healthcare-apis/fhir-paas-portal-quickstart
+Suggestion: When creating a back-end service, consider storing data to a FHIR server, e.g., the <a href="https://docs.microsoft.com/en-us/azure/healthcare-apis/fhir-paas-portal-quickstart" target="_blank">Azure API for FHIR</a>
 
 ## Technologies used
-* Angular (https://angular.io/)
-* Data store: ngrx (https://ngrx.io/)
-* Async library: rxjs (https://rxjs.dev/)
-* UI: Angular Material (https://material.angular.io/)
+* <a href="https://angular.io/" target="_blank">Angular</a>
+* Data store: <a href="https://ngrx.io/" target="_blank">ngrx</a>
+* Async library: <a href="https://rxjs.dev/" target="_blank">rxjs</a>
+* UI: <a href="https://material.angular.io/" target="_blank">Angular Material</a>
 
 The shape of state is (approximately):
 * patients
