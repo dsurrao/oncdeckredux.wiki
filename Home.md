@@ -1,5 +1,5 @@
 # Development notes
-At a high level, the app follows the redux pattern using the ngrx library. As of this writing, the app does not use a back end **service**. All data is stored in the ngrx store and does not persist between browser sessions. To create and use a service, write your own effects that respond to CRUD actions.
+At a high level, the app follows the redux pattern using the ngrx library. As of this writing, the app does not use a back end **service**. All data is stored in the ngrx **store** and does not persist between browser sessions. To create and use a service, write your own effects that respond to CRUD actions.
 
 Suggestion: When creating a back end service, consider storing data to a FHIR server, e.g., the <a href="https://docs.microsoft.com/en-us/azure/healthcare-apis/fhir-paas-portal-quickstart" target="_blank">Azure API for FHIR</a>
 
