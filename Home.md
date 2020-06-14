@@ -1,7 +1,7 @@
 # Development notes
-At a high level, the app follows the redux pattern using the ngrx library. As of this writing, the app does not use a back-end **service**. All data is stored in the ngrx store and does not persist between browser sessions. To create and use a service, write your own effects that respond to CRUD actions.
+At a high level, the app follows the redux pattern using the ngrx library. As of this writing, the app does not use a back end **service**. All data is stored in the ngrx store and does not persist between browser sessions. To create and use a service, write your own effects that respond to CRUD actions.
 
-Suggestion: When creating a back-end service, consider storing data to a FHIR server, e.g., the <a href="https://docs.microsoft.com/en-us/azure/healthcare-apis/fhir-paas-portal-quickstart" target="_blank">Azure API for FHIR</a>
+Suggestion: When creating a back end service, consider storing data to a FHIR server, e.g., the <a href="https://docs.microsoft.com/en-us/azure/healthcare-apis/fhir-paas-portal-quickstart" target="_blank">Azure API for FHIR</a>
 
 ## Technologies used
 * <a href="https://angular.io/" target="_blank">Angular</a>
@@ -30,7 +30,7 @@ Entities can also store references to each other, e.g., a procedure can referenc
 ## Dev tips to add UI and state for a new data type, e.g., Appointments
 
 ### Appointment UI
-Create container and presentation components for the UI: edit form and view.
+Create **container** and **presentation** components for the UI: edit form and view.
 
 Use the Angular Material library (material.angular.io) for the presentation components.
 
@@ -46,3 +46,16 @@ The appointments slice of **state** includes a collection of appointment entitie
 There is a corresponding **reducer** that also includes **selectors** to get all appointments, appointment by id, and appointments given an input set of appointment ids. The latter selector is used to select all appointments for a patient by passing in as input the patients list of appointment ids.
 
 The upsert appointment action triggers the reducer to update state. This action also triggers the patient reducer to update the patient's list of appointment ids if necessary. After the reducers have been invoked, an **effect** listens for the action and redirects navigation back to a view that displays the updated data.
+
+## To do
+* Integrate with a back end service
+  * Invoke service calls from effects.
+  * See above suggestion to use Azure FHIR API.
+* Authentication and authorization
+  * Enable log in to an identity management system.
+  * Use Angular route guards to protect against unauthorized access to pages
+* Package app for mobile devices. Possible options:
+  * Cordova
+  * Progressive Web App (PWA)
+  * Ionic Framework
+* Make app HIPAA compliant.
