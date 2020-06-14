@@ -27,10 +27,14 @@ The patient entity contains the following member arrays that reference objects i
 
 Entities can also store references to each other, e.g., a procedure can reference a previously scheduled appointment using its member appointmentId; a surgical pathology report references its procedure (surgical pathology) using procedureId.
 
+A patient can have one or more appointments. An appointment may be for a procedure. The procedure could be a biopsy or surgery. A biopsy will have a biopsy report once completed. A surgery will have a surgical pathology report. 
+
+A procedure record can also simply state that a procedure was not performed, providing a reason.
+
 ## Dev tips to add UI and state for a new data type, e.g., Appointments
 
 ### Appointment UI
-Create **container** and **presentation** components for the UI: edit form and view.
+Create **container** and **presentation** components for the UI: edit appointment form container/presentation components, and view appointment container/presentation components.
 
 Use the Angular Material library (material.angular.io) for the presentation components.
 
