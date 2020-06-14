@@ -8,6 +8,7 @@ Suggestion: When creating a back end service, consider storing data to a FHIR se
 * Data store: <a href="https://ngrx.io/" target="_blank">ngrx</a>
 * Async library: <a href="https://rxjs.dev/" target="_blank">rxjs</a>
 * UI: <a href="https://material.angular.io/" target="_blank">Angular Material</a>
+* Guidelines for data modeling (these are not strictly followed, they just serve as a source of ideas): http://hl7.org/fhir/
 
 The shape of state is (approximately):
 * patients
