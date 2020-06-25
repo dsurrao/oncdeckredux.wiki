@@ -1,3 +1,18 @@
+# User notes
+The demo app is at [https://dsurrao.github.io/oncdeckredux](https://dsurrao.github.io/oncdeckredux)
+
+You can create and edit the following data:
+* Patients
+* Appointments
+  * Surgical pathology report for a surgery appointment
+  * Biopsy report for a biopsy appointment
+
+## Disclaimers
+* This app is a work-in-progress and has not been fully tested
+* Form validation is incomplete
+* Some data is pre-loaded for demo purposes. Data you create will not persist when you close the browser
+* Your feedback is welcome!
+
 # Development notes
 At a high level, the app follows the redux pattern using the ngrx library. As of this writing, the app does not use a back end **service**. All data is stored in the ngrx **store** and does not persist between browser sessions. To create and use a service, write your own effects that respond to CRUD **actions**.
 
