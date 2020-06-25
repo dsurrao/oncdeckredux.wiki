@@ -13,24 +13,22 @@ Suggestion: When creating a back end service, consider storing data to a FHIR se
 The shape of state is (approximately):
 * patients
 * appointments
-* procedures
 * biopsy reports
-* pathology reports
-* \<other data types\>
+* surgical pathology reports
+* \<other data types to be added, e.g. chemotherapy\>
 
 Each of the above slices of state corresponds to an entity collection. 
 
 The patient entity contains the following member arrays that reference objects in the other collections:
 * appointmentIds
-* procedureIds
 * biopsyIds
 * surgicalPathologyIds
 
-Entities can also store references to each other, e.g., a procedure can reference a previously scheduled appointment using its member appointmentId; a surgical pathology report references its procedure (surgical pathology) using procedureId.
+Entities can also store references to each other, e.g., a procedure can reference a previously scheduled appointment using its member appointmentId, .e.g. a surgical pathology report references its appointment using appointmentId.
 
-A patient can have one or more appointments. An appointment may be for a procedure. The procedure could be a biopsy or surgery. A biopsy will have a biopsy report once completed. A surgery will have a surgical pathology report. 
+A patient can have one or more appointments. An appointment may be for a biopsy or surgery (currently). A biopsy will have a biopsy report once completed. A surgery will have a surgical pathology report. 
 
-A procedure record can also simply state that a procedure was not performed, providing a reason.
+A surgical pathology report can also simply state that a procedure was not performed, providing a reason. Similarly for a biopsy report.
 
 ## Dev tips to add UI and state for a new data type, e.g., Appointments
 
